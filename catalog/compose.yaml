@@ -1,0 +1,45 @@
+services:
+#  app:
+#    image: eclipse-temurin:22-alpine # Use a Java runtime image
+#    container_name: dpluserapp
+#    volumes:
+#      - D:/projects/java/nscommcatalog/target/${JAR_NAME}:/app/${JAR_NAME} # Mount your JAR file
+#      - D:/logs/nscomm/catalog/:/app/logs
+#    working_dir: /app
+##    command: ["java", "-jar", "${JAR_NAME}", ">>", "/app/logs/nscomm.log", "2>&1"]
+#    command: ["sh", "-c", "java -jar ${JAR_NAME} > /app/logs/nscomm.log"]
+#    ports:
+#      - 8080:8080
+#    environment:
+#      - SPRING_PROFILES_ACTIVE=dev
+##    restart: unless-stopped
+#    restart: no
+#    depends_on:
+#      - nscommcatalogdb
+#    networks:
+#      - nscommnet
+
+  nscommcatalogdb:
+    image: 'postgres:latest'
+    #    restart: always
+    restart: unless-stopped
+    container_name: dbcataloguser
+    volumes:
+      - D:/data/nscomm/nscommcatalog:/var/lib/postgresql/data:rw
+      # script to init load -> create databases
+      - D:/projects/java/nscomm/catalog/script/db/start_postgres.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_USER=dbcataloguser
+      - POSTGRES_PASSWORD=654321
+    networks:
+      - nscommnet
+
+volumes:
+  nscommcatalogdb:
+    driver: local
+
+networks:
+  nscommnet:
+    driver: bridge

@@ -2,9 +2,13 @@ package com.dlucchesi.nscomm.catalog.model.imp;
 
 import com.dlucchesi.basic.model.imp.BasicEntityImp;
 import com.dlucchesi.nscomm.catalog.model.Catalog;
+import com.dlucchesi.nscomm.catalog.model.RelProductCatalog;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.Set;
 
 @Entity
 @Getter
@@ -18,6 +22,11 @@ public class CatalogImp extends BasicEntityImp implements Catalog {
     protected String description;
     @Column(nullable = false)
     protected Long version;
+    @JsonIgnore
+    @OneToMany(mappedBy = "catalog", fetch = FetchType.LAZY,
+            orphanRemoval = true,
+            targetEntity = RelProductCatalogImp.class)
+    protected Set<RelProductCatalog> prodCatalogsRels;
 
 
     @Override

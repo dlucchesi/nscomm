@@ -19,15 +19,15 @@ services:
 #    networks:
 #      - nscommnet
 
-  nscommcatalogdb:
+  nscatalogdb:
     image: 'postgres:latest'
     #    restart: always
     restart: unless-stopped
-    container_name: dbcataloguser
+    container_name: nscatalogdb
     volumes:
       - D:/data/nscomm/nscommcatalog:/var/lib/postgresql/data:rw
       # script to init load -> create databases
-      - D:/projects/java/nscomm/catalog/script/db/start_postgres.sql:/docker-entrypoint-initdb.d/init.sql
+      - D:/projects/java/nscomm/nscatalog/script/db/start_postgres.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - 5432:5432
     environment:

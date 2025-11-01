@@ -10,5 +10,6 @@ import java.util.Set;
 public interface CatalogImpRepository extends BasicEntityImpRepository<CatalogImp> {
 
     Set<CatalogImp> findByLabel(String label);
-    Set<CatalogImp> findByLabelNotDeleted(String label);
+    Set<CatalogImp> findByLabelAndIsDeleted(String label, Boolean isDeleted);
+    CatalogImp findByLabelAndVersion(String label, Long version);
 }
